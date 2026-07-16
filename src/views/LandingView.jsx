@@ -16,7 +16,6 @@ export default function LandingView({ onAnalyze, errorMsg, clearError }) {
 
   return (
     <div className="relative min-h-screen flex flex-col justify-between">
-      {/* Decorative Top Ambient Light Orbs */}
       <div className="absolute top-0 left-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/4 right-1/4 -translate-y-1/2 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -59,7 +58,7 @@ export default function LandingView({ onAnalyze, errorMsg, clearError }) {
             </p>
           </div>
 
-          {/* Core URL Entry Control Wrapper */}
+          {/* URL Entry Control Wrapper */}
           <div className="max-w-2xl mx-auto">
             <form onSubmit={handleSubmit} className="relative flex items-center p-2 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-2xl focus-within:border-indigo-500/50 transition-all duration-300">
               <div className="flex items-center gap-2 pl-3 flex-1">
@@ -90,31 +89,11 @@ export default function LandingView({ onAnalyze, errorMsg, clearError }) {
                 ⚠️ ERR_AUDIT_FAULT: {errorMsg}
               </p>
             )}
-
-            {/* Quick Demo Engine Sample Link Selector Array */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-500">
-              <span className="font-mono text-[11px]">Select Target Demo Matrix:</span>
-              {['example.com', 'myportfolio.dev', 'ecommerce-demo.com'].map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => handleQuickSelect(item)}
-                  className={`px-3 py-1.5 rounded-lg font-mono text-[11px] border transition-all duration-200 cursor-pointer ${
-                    url === item 
-                      ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300 shadow-inner' 
-                      : 'bg-slate-900/40 border-slate-900 hover:bg-slate-900/90 hover:border-slate-800 text-slate-400'
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
           </div>
 
         </div>
       </main>
 
-      {/* Footer Branding Layer */}
       <footer className="w-full text-center py-6 border-t border-slate-900/60 text-xs font-mono text-slate-600">
         SitePulse Telemetry Systems © 2026 // All rights reserved.
       </footer>
