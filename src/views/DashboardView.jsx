@@ -1,5 +1,7 @@
 import React from 'react';
 import DashboardLayout from '../layouts/DashboardLayout';
+import ScoreCircle from '../components/ScoreCircle';
+import StatsGrid from '../components/StatsGrid';
 
 export default function DashboardView({ reportData, onDisconnect }) {
   return (
@@ -13,18 +15,21 @@ export default function DashboardView({ reportData, onDisconnect }) {
         </div>
         <div className="flex gap-2 font-mono text-[11px]">
           <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/10">
-            SSL: {reportData.ssl}
-          </span>
-          <span className="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/10">
-            Load Time: {reportData.loadTime}
+            System Score: {reportData.scores.overallHealth}%
           </span>
         </div>
       </div>
 
-      {/* Temporary Placeholder Grid Slot (We will replace this next) */}
-      <div className="p-8 border border-dashed border-slate-800 rounded-2xl text-center text-xs text-slate-500 font-mono">
-        Telemetry Metric Components Component Slots Initialized. Ready for Core Gauge integration loops.
+      {/* Main Four-Point Gauge Cluster Layout Row */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <ScoreCircle score={reportData.scores.performance} label="Performance" />
+        <ScoreCircle score={reportData.scores.accessibility} label="Accessibility" />
+        <ScoreCircle score={reportData.scores.bestPractices} label="Best Practices" />
+        <ScoreCircle score={reportData.scores.seo} label="SEO Framework" />
       </div>
+
+      {/* Infrastructure Diagnostic Vitals Row Block */}
+      <StatsGrid reportData={reportData} />
 
     </DashboardLayout>
   );
