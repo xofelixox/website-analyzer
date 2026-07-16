@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import LandingView from './views/LandingView';
-import AnalyzingView from './views/AnalyzingView'; // NEW IMPORT ENTRY
+import AnalyzingView from './views/AnalyzingView';
+import DashboardView from './views/DashboardView'; // NEW IMPORT CONFIG
 import { MOCK_PERFORMANCE_DATA } from './data/mockData';
 
 export default function App() {
@@ -42,21 +43,16 @@ export default function App() {
         />
       )}
 
-      {/* FIXED: Placeholder removed, active visual analyzer running */}
       {viewMode === 'analyzing' && (
         <AnalyzingView targetUrl={targetUrl} />
       )}
 
+      {/* FIXED: Dynamic dashboard infrastructure shell components wired up */}
       {viewMode === 'dashboard' && (
-        <div className="p-8">
-          <h1 className="text-2xl font-bold">Dashboard Ready: {targetUrl}</h1>
-          <button 
-            onClick={() => setViewMode('landing')}
-            className="mt-4 px-4 py-2 bg-slate-800 rounded text-xs text-indigo-400 font-mono"
-          >
-            ← RETURN TO TERMINAL
-          </button>
-        </div>
+        <DashboardView 
+          reportData={activeReportData} 
+          onDisconnect={() => setViewMode('landing')} 
+        />
       )}
     </div>
   );
