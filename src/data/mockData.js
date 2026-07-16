@@ -1,44 +1,36 @@
 export const MOCK_PERFORMANCE_DATA = {
   "example.com": {
     url: "example.com",
-    status: "Online",
-    ssl: "Valid (256-bit)",
-    loadTime: "1.2s",
+    ssl: "Active (TLS 1.3)",
+    loadTime: "0.8s",
+    status: "Optimal",
     mobileFriendly: "Yes",
     scores: {
-      performance: 92,
-      seo: 88,
-      accessibility: 95,
+      overallHealth: 98,
+      performance: 99,
+      accessibility: 96,
       bestPractices: 100,
-      overallHealth: 94
+      seo: 98
     },
-    webVitals: {
-      lcp: { value: "1.4s", status: "Good", description: "Largest Contentful Paint" },
-      fid: { value: "12ms", status: "Good", description: "First Input Delay" },
-      cls: { value: "0.02", status: "Good", description: "Cumulative Layout Shift" }
-    },
-    issues: {
-      performance: [
-        { id: "p1", type: "warning", message: "Missing explicit width/height dimensions on decorative images.", savings: "150ms" }
-      ],
-      seo: [
-        { id: "s1", type: "error", message: "Open Graph metadata tags are incomplete.", impact: "High" }
-      ],
-      accessibility: [
-        { id: "a1", type: "warning", message: "Decorative background contrast ratio is slightly under recommended standard.", context: "Footer elements" }
-      ]
-    },
-    recommendations: [
-      { id: "r1", icon: "Zap", text: "Configure global content distribution network caching rules." },
-      { id: "r2", icon: "Image", text: "Convert older portfolio images to modern WebP format variants." },
-      { id: "r3", icon: "FileText", text: "Complete primary fallback descriptions for social share graphs." }
-    ],
     history: [
-      { date: "Mon", score: 89 },
-      { date: "Tue", score: 90 },
-      { date: "Wed", score: 92 },
-      { date: "Thu", score: 91 },
-      { date: "Fri", score: 92 }
+      { label: "Day 1", value: 95 },
+      { label: "Day 2", value: 96 },
+      { label: "Day 3", value: 95 },
+      { label: "Day 4", value: 97 },
+      { label: "Day 5", value: 98 },
+      { label: "Day 6", value: 98 },
+      { label: "Day 7", value: 98 }
+    ],
+    issues: [
+      {
+        id: "ex-1",
+        type: "optimization",
+        title: "Leverage browser caching mechanisms",
+        shortDesc: "Static assets lack prolonged cache control definitions.",
+        impact: "+15ms",
+        longDesc: "Setting a far-future expiration date on static headers lets the client avoid fetching assets twice.",
+        remediation: "Cache-Control: max-age=31536000"
+      }
     ]
   },
 

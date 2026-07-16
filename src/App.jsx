@@ -17,21 +17,22 @@ export default function App() {
       return;
     }
 
-    const cleanUrl = urlInput.trim().replace(/^(https?:\/\/)?(www\.)?/, '').toLowerCase();
-    
-    if (!MOCK_PERFORMANCE_DATA[cleanUrl]) {
-      setInputError('URL not found in demo library. Try example.com, myportfolio.dev, or ecommerce-demo.com.');
-      return;
-    }
+  // Ensure parsing exactly matches your mockData keys
+  const cleanUrl = urlInput.trim().replace(/^(https?:\/\/)?(www\.)?/, '').toLowerCase();
+  
+  if (!MOCK_PERFORMANCE_DATA[cleanUrl]) {
+    setInputError('URL not found in demo library. Try example.com, myportfolio.dev, or ecommerce-demo.com.');
+    return;
+  }
 
-    setTargetUrl(cleanUrl);
-    setActiveReportData(MOCK_PERFORMANCE_DATA[cleanUrl]);
-    setViewMode('analyzing');
+  setTargetUrl(cleanUrl);
+  setActiveReportData(MOCK_PERFORMANCE_DATA[cleanUrl]);
+  setViewMode('analyzing');
 
-    setTimeout(() => {
-      setViewMode('dashboard');
-    }, 2800);
-  };
+  setTimeout(() => {
+    setViewMode('dashboard');
+  }, 2800);
+};
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 overflow-x-hidden">
