@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import LandingView from './views/LandingView';
+import AnalyzingView from './views/AnalyzingView'; // NEW IMPORT ENTRY
 import { MOCK_PERFORMANCE_DATA } from './data/mockData';
 
 export default function App() {
-  // Layout views state tracking machine: 'landing' | 'analyzing' | 'dashboard'
   const [viewMode, setViewMode] = useState('landing');
   const [targetUrl, setTargetUrl] = useState('');
   const [activeReportData, setActiveReportData] = useState(null);
   const [inputError, setInputError] = useState('');
 
-  // Handle the analytical entry initialization trigger point
   const handleStartAnalysis = (urlInput) => {
     setInputError('');
     if (!urlInput) {
@@ -17,10 +16,8 @@ export default function App() {
       return;
     }
 
-    // Clean up input paths matching format protocol matrices
     const cleanUrl = urlInput.trim().replace(/^(https?:\/\/)?(www\.)?/, '').toLowerCase();
     
-    // Validate if the input matches our mock engine data lookup index keys
     if (!MOCK_PERFORMANCE_DATA[cleanUrl]) {
       setInputError('URL not found in demo library. Try example.com, myportfolio.dev, or ecommerce-demo.com.');
       return;
@@ -30,7 +27,6 @@ export default function App() {
     setActiveReportData(MOCK_PERFORMANCE_DATA[cleanUrl]);
     setViewMode('analyzing');
 
-    // Simulate real-world network payload inspection processing delay loops
     setTimeout(() => {
       setViewMode('dashboard');
     }, 2800);
@@ -46,12 +42,9 @@ export default function App() {
         />
       )}
 
+      {/* FIXED: Placeholder removed, active visual analyzer running */}
       {viewMode === 'analyzing' && (
-        <div className="min-h-screen flex items-center justify-center">
-          <p className="text-slate-400 font-mono animate-pulse text-sm">
-            Initializing secure inspection protocols for {targetUrl}...
-          </p>
-        </div>
+        <AnalyzingView targetUrl={targetUrl} />
       )}
 
       {viewMode === 'dashboard' && (
